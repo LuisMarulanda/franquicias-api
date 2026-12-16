@@ -1,11 +1,16 @@
 package com.franquicias.api.controller;
 
 import com.franquicias.api.dto.NombreRequest;
+import com.franquicias.api.dto.ProductoRequest;
+import com.franquicias.api.dto.StockRequest;
 import com.franquicias.api.model.Franquicia;
+import com.franquicias.api.model.Producto;
 import com.franquicias.api.model.Sucursal;
 import com.franquicias.api.service.FranquiciaService;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -41,5 +46,29 @@ public class FranquiciaController {
     public Mono<Sucursal> agregarSucursal(@PathVariable String franquiciaId,
                                           @RequestBody NombreRequest request) {
         return service.agregarSucursal(franquiciaId, request.nombre());
+    }
+
+    @PostMapping("/{franquiciaId}/sucursales/{sucursalId}/productos")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Mono<Producto> agregarProducto(@PathVariable String franquiciaId,
+                                          @PathVariable String sucursalId,
+                                          @RequestBody ProductoRequest request) {
+        return service.agregarProducto(franquiciaId, sucursalId, request.nombre(), request.stock());
+    }
+
+    @DeleteMapping("/{franquiciaId}/sucursales/{sucursalId}/productos/{productoId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public Mono<Void> eliminarProducto(@PathVariable String franquiciaId,
+                                       @PathVariable String sucursalId,
+                                       @PathVariable String productoId) {
+        return service.eliminarProducto(franquiciaId, sucursalId, productoId);
+    }
+
+    @PatchMapping("/{franquiciaId}/sucursales/{sucursalId}/productos/{productoId}/stock")
+    public Mono<Producto> modificarStock(@PathVariable String franquiciaId,
+                                         @PathVariable String sucursalId,
+                                         @PathVariable String productoId,
+                                         @RequestBody StockRequest request) {
+        return service.modificarStock(franquiciaId, sucursalId, productoId, request.stock());
     }
 }
