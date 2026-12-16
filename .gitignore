@@ -1,0 +1,11 @@
+# Compilados de Maven
+target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Archivos locales que no van al repositorio
+*.pdf
+*.png

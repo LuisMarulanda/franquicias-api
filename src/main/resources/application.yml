@@ -1,0 +1,10 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: franquicias-api
+  data:
+    mongodb:
+      # Si existe la variable de entorno MONGODB_URI se usa esa, si no, un Mongo local
+      uri: ${MONGODB_URI:mongodb://localhost:27017/franquicias}
