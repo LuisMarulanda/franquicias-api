@@ -1,0 +1,4 @@
+atlas_public_key  = "tu-llave-publica"
+atlas_private_key = "tu-llave-privada"
+atlas_org_id      = "tu-id-de-organizacion"
+db_password       = "una-contrasena-segura"
