@@ -8,6 +8,7 @@ import com.franquicias.api.model.Franquicia;
 import com.franquicias.api.model.Producto;
 import com.franquicias.api.model.Sucursal;
 import com.franquicias.api.service.FranquiciaService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,7 +34,7 @@ public class FranquiciaController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Mono<Franquicia> crearFranquicia(@RequestBody NombreRequest request) {
+    public Mono<Franquicia> crearFranquicia(@Valid @RequestBody NombreRequest request) {
         return service.crearFranquicia(request.nombre());
     }
 
@@ -44,21 +45,21 @@ public class FranquiciaController {
 
     @PatchMapping("/{franquiciaId}")
     public Mono<Franquicia> actualizarNombreFranquicia(@PathVariable String franquiciaId,
-                                                       @RequestBody NombreRequest request) {
+                                                       @Valid @RequestBody NombreRequest request) {
         return service.actualizarNombreFranquicia(franquiciaId, request.nombre());
     }
 
     @PostMapping("/{franquiciaId}/sucursales")
     @ResponseStatus(HttpStatus.CREATED)
     public Mono<Sucursal> agregarSucursal(@PathVariable String franquiciaId,
-                                          @RequestBody NombreRequest request) {
+                                          @Valid @RequestBody NombreRequest request) {
         return service.agregarSucursal(franquiciaId, request.nombre());
     }
 
     @PatchMapping("/{franquiciaId}/sucursales/{sucursalId}")
     public Mono<Sucursal> actualizarNombreSucursal(@PathVariable String franquiciaId,
                                                    @PathVariable String sucursalId,
-                                                   @RequestBody NombreRequest request) {
+                                                   @Valid @RequestBody NombreRequest request) {
         return service.actualizarNombreSucursal(franquiciaId, sucursalId, request.nombre());
     }
 
@@ -66,7 +67,7 @@ public class FranquiciaController {
     @ResponseStatus(HttpStatus.CREATED)
     public Mono<Producto> agregarProducto(@PathVariable String franquiciaId,
                                           @PathVariable String sucursalId,
-                                          @RequestBody ProductoRequest request) {
+                                          @Valid @RequestBody ProductoRequest request) {
         return service.agregarProducto(franquiciaId, sucursalId, request.nombre(), request.stock());
     }
 
@@ -82,7 +83,7 @@ public class FranquiciaController {
     public Mono<Producto> modificarStock(@PathVariable String franquiciaId,
                                          @PathVariable String sucursalId,
                                          @PathVariable String productoId,
-                                         @RequestBody StockRequest request) {
+                                         @Valid @RequestBody StockRequest request) {
         return service.modificarStock(franquiciaId, sucursalId, productoId, request.stock());
     }
 
@@ -90,7 +91,7 @@ public class FranquiciaController {
     public Mono<Producto> actualizarNombreProducto(@PathVariable String franquiciaId,
                                                    @PathVariable String sucursalId,
                                                    @PathVariable String productoId,
-                                                   @RequestBody NombreRequest request) {
+                                                   @Valid @RequestBody NombreRequest request) {
         return service.actualizarNombreProducto(franquiciaId, sucursalId, productoId, request.nombre());
     }
 
