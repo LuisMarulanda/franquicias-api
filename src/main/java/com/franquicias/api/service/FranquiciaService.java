@@ -47,6 +47,15 @@ public class FranquiciaService {
                 });
     }
 
+    public Mono<Sucursal> actualizarNombreSucursal(String franquiciaId, String sucursalId, String nombre) {
+        return buscarFranquicia(franquiciaId)
+                .flatMap(franquicia -> buscarSucursal(franquicia, sucursalId)
+                        .flatMap(sucursal -> {
+                            sucursal.setNombre(nombre);
+                            return repository.save(franquicia).thenReturn(sucursal);
+                        }));
+    }
+
     public Mono<Producto> agregarProducto(String franquiciaId, String sucursalId, String nombre, int stock) {
         return buscarFranquicia(franquiciaId)
                 .flatMap(franquicia -> buscarSucursal(franquicia, sucursalId)
