@@ -1,6 +1,7 @@
 package com.franquicias.api.controller;
 
 import com.franquicias.api.dto.NombreRequest;
+import com.franquicias.api.dto.ProductoMasStockResponse;
 import com.franquicias.api.dto.ProductoRequest;
 import com.franquicias.api.dto.StockRequest;
 import com.franquicias.api.model.Franquicia;
@@ -70,5 +71,10 @@ public class FranquiciaController {
                                          @PathVariable String productoId,
                                          @RequestBody StockRequest request) {
         return service.modificarStock(franquiciaId, sucursalId, productoId, request.stock());
+    }
+
+    @GetMapping("/{franquiciaId}/productos-mas-stock")
+    public Flux<ProductoMasStockResponse> productoConMasStockPorSucursal(@PathVariable String franquiciaId) {
+        return service.productoConMasStockPorSucursal(franquiciaId);
     }
 }
