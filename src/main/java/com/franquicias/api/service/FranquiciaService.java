@@ -1,5 +1,6 @@
 package com.franquicias.api.service;
 
+import com.franquicias.api.dto.ProductoMasStockResponse;
 import com.franquicias.api.model.Franquicia;
 import com.franquicias.api.model.Producto;
 import com.franquicias.api.model.Sucursal;
@@ -9,6 +10,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+
+import java.util.Comparator;
 
 @Service
 public class FranquiciaService {
@@ -65,6 +68,19 @@ public class FranquiciaService {
                             producto.setStock(stock);
                             return repository.save(franquicia).thenReturn(producto);
                         }));
+    }
+
+    public Flux<ProductoMasStockResponse> productoConMasStockPorSucursal(String franquiciaId) {
+        return buscarFranquicia(franquiciaId)
+                .flatMapMany(franquicia -> Flux.fromIterable(franquicia.getSucursales()))
+                .filter(sucursal -> !sucursal.getProductos().isEmpty())
+                .map(sucursal -> {
+                    Producto producto = sucursal.getProductos().stream()
+                            .max(Comparator.comparingInt(Producto::getStock))
+                            .get();
+                    return new ProductoMasStockResponse(sucursal.getId(), sucursal.getNombre(),
+                            producto.getId(), producto.getNombre(), producto.getStock());
+                });
     }
 
     private Mono<Franquicia> buscarFranquicia(String franquiciaId) {
