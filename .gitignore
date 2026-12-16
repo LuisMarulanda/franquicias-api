@@ -6,6 +6,13 @@ target/
 *.iml
 .vscode/
 
+# Terraform (estado y credenciales nunca se suben)
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/terraform.tfvars
+
 # Archivos locales que no van al repositorio
 *.pdf
 *.png
