@@ -7,6 +7,7 @@ import com.franquicias.api.model.Producto;
 import com.franquicias.api.model.Sucursal;
 import com.franquicias.api.service.FranquiciaService;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -51,5 +52,13 @@ public class FranquiciaController {
                                           @PathVariable String sucursalId,
                                           @RequestBody ProductoRequest request) {
         return service.agregarProducto(franquiciaId, sucursalId, request.nombre(), request.stock());
+    }
+
+    @DeleteMapping("/{franquiciaId}/sucursales/{sucursalId}/productos/{productoId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public Mono<Void> eliminarProducto(@PathVariable String franquiciaId,
+                                       @PathVariable String sucursalId,
+                                       @PathVariable String productoId) {
+        return service.eliminarProducto(franquiciaId, sucursalId, productoId);
     }
 }

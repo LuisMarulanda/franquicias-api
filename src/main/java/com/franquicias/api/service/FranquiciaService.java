@@ -46,6 +46,17 @@ public class FranquiciaService {
                         }));
     }
 
+    public Mono<Void> eliminarProducto(String franquiciaId, String sucursalId, String productoId) {
+        return buscarFranquicia(franquiciaId)
+                .flatMap(franquicia -> buscarSucursal(franquicia, sucursalId)
+                        .flatMap(sucursal -> buscarProducto(sucursal, productoId)
+                                .flatMap(producto -> {
+                                    sucursal.getProductos().remove(producto);
+                                    return repository.save(franquicia);
+                                })))
+                .then();
+    }
+
     private Mono<Franquicia> buscarFranquicia(String franquiciaId) {
         return repository.findById(franquiciaId)
                 .switchIfEmpty(Mono.error(
@@ -58,5 +69,13 @@ public class FranquiciaService {
                         .findFirst())
                 .switchIfEmpty(Mono.error(
                         new ResponseStatusException(HttpStatus.NOT_FOUND, "Sucursal no encontrada")));
+    }
+
+    private Mono<Producto> buscarProducto(Sucursal sucursal, String productoId) {
+        return Mono.justOrEmpty(sucursal.getProductos().stream()
+                        .filter(producto -> producto.getId().equals(productoId))
+                        .findFirst())
+                .switchIfEmpty(Mono.error(
+                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado")));
     }
 }
