@@ -1,0 +1,36 @@
+package com.franquicias.api.controller;
+
+import com.franquicias.api.dto.NombreRequest;
+import com.franquicias.api.model.Franquicia;
+import com.franquicias.api.service.FranquiciaService;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+@RestController
+@RequestMapping("/api/franquicias")
+public class FranquiciaController {
+
+    private final FranquiciaService service;
+
+    public FranquiciaController(FranquiciaService service) {
+        this.service = service;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Mono<Franquicia> crearFranquicia(@RequestBody NombreRequest request) {
+        return service.crearFranquicia(request.nombre());
+    }
+
+    @GetMapping
+    public Flux<Franquicia> listarFranquicias() {
+        return service.listarFranquicias();
+    }
+}
