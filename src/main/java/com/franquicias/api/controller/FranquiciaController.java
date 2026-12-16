@@ -1,7 +1,9 @@
 package com.franquicias.api.controller;
 
 import com.franquicias.api.dto.NombreRequest;
+import com.franquicias.api.dto.ProductoRequest;
 import com.franquicias.api.model.Franquicia;
+import com.franquicias.api.model.Producto;
 import com.franquicias.api.model.Sucursal;
 import com.franquicias.api.service.FranquiciaService;
 import org.springframework.http.HttpStatus;
@@ -41,5 +43,13 @@ public class FranquiciaController {
     public Mono<Sucursal> agregarSucursal(@PathVariable String franquiciaId,
                                           @RequestBody NombreRequest request) {
         return service.agregarSucursal(franquiciaId, request.nombre());
+    }
+
+    @PostMapping("/{franquiciaId}/sucursales/{sucursalId}/productos")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Mono<Producto> agregarProducto(@PathVariable String franquiciaId,
+                                          @PathVariable String sucursalId,
+                                          @RequestBody ProductoRequest request) {
+        return service.agregarProducto(franquiciaId, sucursalId, request.nombre(), request.stock());
     }
 }

@@ -1,6 +1,7 @@
 package com.franquicias.api.service;
 
 import com.franquicias.api.model.Franquicia;
+import com.franquicias.api.model.Producto;
 import com.franquicias.api.model.Sucursal;
 import com.franquicias.api.repository.FranquiciaRepository;
 import org.springframework.http.HttpStatus;
@@ -35,9 +36,27 @@ public class FranquiciaService {
                 });
     }
 
+    public Mono<Producto> agregarProducto(String franquiciaId, String sucursalId, String nombre, int stock) {
+        return buscarFranquicia(franquiciaId)
+                .flatMap(franquicia -> buscarSucursal(franquicia, sucursalId)
+                        .flatMap(sucursal -> {
+                            Producto producto = new Producto(nombre, stock);
+                            sucursal.getProductos().add(producto);
+                            return repository.save(franquicia).thenReturn(producto);
+                        }));
+    }
+
     private Mono<Franquicia> buscarFranquicia(String franquiciaId) {
         return repository.findById(franquiciaId)
                 .switchIfEmpty(Mono.error(
                         new ResponseStatusException(HttpStatus.NOT_FOUND, "Franquicia no encontrada")));
+    }
+
+    private Mono<Sucursal> buscarSucursal(Franquicia franquicia, String sucursalId) {
+        return Mono.justOrEmpty(franquicia.getSucursales().stream()
+                        .filter(sucursal -> sucursal.getId().equals(sucursalId))
+                        .findFirst())
+                .switchIfEmpty(Mono.error(
+                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Sucursal no encontrada")));
     }
 }
