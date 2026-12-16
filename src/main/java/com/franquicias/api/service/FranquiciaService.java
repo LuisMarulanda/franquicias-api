@@ -30,6 +30,14 @@ public class FranquiciaService {
         return repository.findAll();
     }
 
+    public Mono<Franquicia> actualizarNombreFranquicia(String franquiciaId, String nombre) {
+        return buscarFranquicia(franquiciaId)
+                .flatMap(franquicia -> {
+                    franquicia.setNombre(nombre);
+                    return repository.save(franquicia);
+                });
+    }
+
     public Mono<Sucursal> agregarSucursal(String franquiciaId, String nombre) {
         return buscarFranquicia(franquiciaId)
                 .flatMap(franquicia -> {
@@ -37,6 +45,15 @@ public class FranquiciaService {
                     franquicia.getSucursales().add(sucursal);
                     return repository.save(franquicia).thenReturn(sucursal);
                 });
+    }
+
+    public Mono<Sucursal> actualizarNombreSucursal(String franquiciaId, String sucursalId, String nombre) {
+        return buscarFranquicia(franquiciaId)
+                .flatMap(franquicia -> buscarSucursal(franquicia, sucursalId)
+                        .flatMap(sucursal -> {
+                            sucursal.setNombre(nombre);
+                            return repository.save(franquicia).thenReturn(sucursal);
+                        }));
     }
 
     public Mono<Producto> agregarProducto(String franquiciaId, String sucursalId, String nombre, int stock) {
@@ -66,6 +83,16 @@ public class FranquiciaService {
                         .flatMap(sucursal -> buscarProducto(sucursal, productoId))
                         .flatMap(producto -> {
                             producto.setStock(stock);
+                            return repository.save(franquicia).thenReturn(producto);
+                        }));
+    }
+
+    public Mono<Producto> actualizarNombreProducto(String franquiciaId, String sucursalId, String productoId, String nombre) {
+        return buscarFranquicia(franquiciaId)
+                .flatMap(franquicia -> buscarSucursal(franquicia, sucursalId)
+                        .flatMap(sucursal -> buscarProducto(sucursal, productoId))
+                        .flatMap(producto -> {
+                            producto.setNombre(nombre);
                             return repository.save(franquicia).thenReturn(producto);
                         }));
     }

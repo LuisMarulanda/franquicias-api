@@ -42,11 +42,24 @@ public class FranquiciaController {
         return service.listarFranquicias();
     }
 
+    @PatchMapping("/{franquiciaId}")
+    public Mono<Franquicia> actualizarNombreFranquicia(@PathVariable String franquiciaId,
+                                                       @RequestBody NombreRequest request) {
+        return service.actualizarNombreFranquicia(franquiciaId, request.nombre());
+    }
+
     @PostMapping("/{franquiciaId}/sucursales")
     @ResponseStatus(HttpStatus.CREATED)
     public Mono<Sucursal> agregarSucursal(@PathVariable String franquiciaId,
                                           @RequestBody NombreRequest request) {
         return service.agregarSucursal(franquiciaId, request.nombre());
+    }
+
+    @PatchMapping("/{franquiciaId}/sucursales/{sucursalId}")
+    public Mono<Sucursal> actualizarNombreSucursal(@PathVariable String franquiciaId,
+                                                   @PathVariable String sucursalId,
+                                                   @RequestBody NombreRequest request) {
+        return service.actualizarNombreSucursal(franquiciaId, sucursalId, request.nombre());
     }
 
     @PostMapping("/{franquiciaId}/sucursales/{sucursalId}/productos")
@@ -71,6 +84,14 @@ public class FranquiciaController {
                                          @PathVariable String productoId,
                                          @RequestBody StockRequest request) {
         return service.modificarStock(franquiciaId, sucursalId, productoId, request.stock());
+    }
+
+    @PatchMapping("/{franquiciaId}/sucursales/{sucursalId}/productos/{productoId}")
+    public Mono<Producto> actualizarNombreProducto(@PathVariable String franquiciaId,
+                                                   @PathVariable String sucursalId,
+                                                   @PathVariable String productoId,
+                                                   @RequestBody NombreRequest request) {
+        return service.actualizarNombreProducto(franquiciaId, sucursalId, productoId, request.nombre());
     }
 
     @GetMapping("/{franquiciaId}/productos-mas-stock")
