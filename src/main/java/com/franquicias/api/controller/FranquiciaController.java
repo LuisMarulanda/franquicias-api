@@ -2,9 +2,11 @@ package com.franquicias.api.controller;
 
 import com.franquicias.api.dto.NombreRequest;
 import com.franquicias.api.model.Franquicia;
+import com.franquicias.api.model.Sucursal;
 import com.franquicias.api.service.FranquiciaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,5 +34,12 @@ public class FranquiciaController {
     @GetMapping
     public Flux<Franquicia> listarFranquicias() {
         return service.listarFranquicias();
+    }
+
+    @PostMapping("/{franquiciaId}/sucursales")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Mono<Sucursal> agregarSucursal(@PathVariable String franquiciaId,
+                                          @RequestBody NombreRequest request) {
+        return service.agregarSucursal(franquiciaId, request.nombre());
     }
 }
