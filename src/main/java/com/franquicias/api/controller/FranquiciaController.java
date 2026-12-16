@@ -86,6 +86,14 @@ public class FranquiciaController {
         return service.modificarStock(franquiciaId, sucursalId, productoId, request.stock());
     }
 
+    @PatchMapping("/{franquiciaId}/sucursales/{sucursalId}/productos/{productoId}")
+    public Mono<Producto> actualizarNombreProducto(@PathVariable String franquiciaId,
+                                                   @PathVariable String sucursalId,
+                                                   @PathVariable String productoId,
+                                                   @RequestBody NombreRequest request) {
+        return service.actualizarNombreProducto(franquiciaId, sucursalId, productoId, request.nombre());
+    }
+
     @GetMapping("/{franquiciaId}/productos-mas-stock")
     public Flux<ProductoMasStockResponse> productoConMasStockPorSucursal(@PathVariable String franquiciaId) {
         return service.productoConMasStockPorSucursal(franquiciaId);
