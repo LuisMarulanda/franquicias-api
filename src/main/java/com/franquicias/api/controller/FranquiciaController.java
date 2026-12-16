@@ -42,6 +42,12 @@ public class FranquiciaController {
         return service.listarFranquicias();
     }
 
+    @PatchMapping("/{franquiciaId}")
+    public Mono<Franquicia> actualizarNombreFranquicia(@PathVariable String franquiciaId,
+                                                       @RequestBody NombreRequest request) {
+        return service.actualizarNombreFranquicia(franquiciaId, request.nombre());
+    }
+
     @PostMapping("/{franquiciaId}/sucursales")
     @ResponseStatus(HttpStatus.CREATED)
     public Mono<Sucursal> agregarSucursal(@PathVariable String franquiciaId,
